@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-04-03T09:35:55.946546+00:00",
+  "segments": [
+    {
+      "id": "voad",
+      "name": "ВОАД",
+      "avg_speed_kmh": 5.1,
+      "flow_density": 0.93,
+      "violations_count": 242
+    },
+    {
+      "id": "al_farabi",
+      "name": "Аль-Фараби",
+      "avg_speed_kmh": 4.0,
+      "flow_density": 0.83,
+      "violations_count": 225
+    },
+    {
+      "id": "abay",
+      "name": "Абая",
+      "avg_speed_kmh": 22.9,
+      "flow_density": 0.67,
+      "violations_count": 228
+    },
+    {
+      "id": "saina_rayimbek",
+      "name": "Саина–Райымбек",
+      "avg_speed_kmh": 7.9,
+      "flow_density": 0.94,
+      "violations_count": 234
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "bus-101",
+      "route": "12",
+      "lat": 43.21689,
+      "lon": 76.909291,
+      "schedule_delay_min": 11.5
+    },
+    {
+      "vehicle_id": "trol-44",
+      "route": "9",
+      "lat": 43.273573,
+      "lon": 76.934669,
+      "schedule_delay_min": 2.3
+    }
+  ],
+  "map_congestion": {
+    "al_farabi": 1,
+    "abay": 10,
+    "saina_rayimbek": 0
+  }
+}
