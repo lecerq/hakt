@@ -10,6 +10,7 @@ from app.schemas import AIInsight, AnomalyContext
 
 
 def _mock_insight(ctx: AnomalyContext) -> AIInsight:
+    """Генерирует простой локальный ответ без внешнего LLM."""
     bad = "критично" if ctx.avg_speed_kmh < 7 else "существенно"
     return AIInsight(
         what=(
@@ -30,6 +31,7 @@ def _mock_insight(ctx: AnomalyContext) -> AIInsight:
 
 
 async def _openai_insight(ctx: AnomalyContext) -> AIInsight | None:
+    """Запрашивает ответ у OpenAI, если ключ настроен, иначе возвращает None."""
     key = settings.openai_api_key
     if not key:
         return None
@@ -76,6 +78,7 @@ async def _openai_insight(ctx: AnomalyContext) -> AIInsight | None:
 
 
 async def analyze_anomaly(ctx: AnomalyContext) -> AIInsight:
+    """Возвращает анализ аномалии: сначала через OpenAI, при ошибке — локальную заглушку."""
     try:
         llm = await _openai_insight(ctx)
         if llm:
