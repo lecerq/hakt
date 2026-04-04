@@ -1,3 +1,5 @@
+"""Чтение/запись состояния трафика в JSON-файл и инициализация стартовых данных."""
+
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -6,10 +8,12 @@ from app.schemas import MapCongestion, RoadSegment, RoadState, VehiclePosition
 
 
 def _utc_now() -> datetime:
+    """Возвращает текущее время в UTC."""
     return datetime.now(timezone.utc)
 
 
 def ensure_initial_state(path: Path) -> None:
+    """Создаёт начальный JSON-состояния, если файла ещё нет."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         return
@@ -67,6 +71,7 @@ def ensure_initial_state(path: Path) -> None:
 
 
 def read_state(path: Path) -> RoadState:
+    """Считывает состояние из JSON и возвращает валидную модель RoadState."""
     ensure_initial_state(path)
     raw = json.loads(path.read_text(encoding="utf-8"))
     raw["updated_at"] = datetime.fromisoformat(raw["updated_at"])
@@ -74,6 +79,7 @@ def read_state(path: Path) -> RoadState:
 
 
 def write_state(path: Path, state: RoadState) -> None:
+    """Сохраняет состояние в JSON через атомарную временную запись."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     data = state.model_dump(mode="json")
