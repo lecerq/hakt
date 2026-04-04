@@ -22,6 +22,7 @@ _sim_task: asyncio.Task | None = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """Управляет жизненным циклом приложения: запускает симулятор трафика при старте и останавливает при завершении."""
     global _stop_sim, _sim_task
     _stop_sim = asyncio.Event()
     _sim_task = asyncio.create_task(
@@ -45,11 +46,13 @@ app.add_middleware(
 
 @app.get("/health")
 async def health():
+    """Проверяет здоровье приложения, возвращает статус OK для мониторинга."""
     return {"status": "ok"}
 
 
 @app.get("/")
 async def root():
+    """Возвращает главную HTML-страницу с веб-интерфейсом мониторинга трафика Алматы."""
     return HTMLResponse(
         """
 <!doctype html>
@@ -627,6 +630,7 @@ async def root():
 
 @app.get("/api/root")
 async def api_root():
+    """Возвращает информацию о сервисе и доступных API эндпоинтах."""
     return {
         "service": "Almaty Traffic MVP",
         "status": "ok",
@@ -642,11 +646,13 @@ async def api_root():
 
 @app.get("/api/state", response_model=RoadState)
 async def get_state():
+    """Возвращает текущее состояние дорожного трафика: сегменты, транспорт, congestion."""
     return read_state(state_path)
 
 
 @app.get("/api/incidents", response_model=list[Incident])
 async def get_incidents():
+    """Оценивает аномалии по правилам и возвращает список текущих инцидентов."""
     state = read_state(state_path)
     incidents, _ = evaluate_anomalies(state, history)
     return incidents
@@ -654,15 +660,15 @@ async def get_incidents():
 
 @app.post("/api/analyze", response_model=AIInsight)
 async def post_analyze(ctx: AnomalyContext):
-    """Ручной вызов ИИ по переданному срезу (для тестов)."""
+    """Ручной вызов ИИ-анализа по переданному контексту аномалии (для тестирования)."""
     return await analyze_anomaly(ctx)
 
 
 @app.get("/api/assistant", response_model=AIInsight)
 async def get_assistant(segment_id: str | None = None):
     """
-    Три ответа ассистента: что / насколько плохо / что делать.
-    Если задан segment_id — анализ по этому сегменту при активной аномалии.
+    Возвращает AI-анализ аномалии: что происходит, насколько плохо, что делать.
+    Если указан segment_id — анализ по конкретному сегменту, иначе по первой активной аномалии.
     """
     state = read_state(state_path)
     incidents, contexts = evaluate_anomalies(state, history)
@@ -685,6 +691,7 @@ async def get_assistant(segment_id: str | None = None):
 
 @app.get("/api/incidents/{incident_id}/ai", response_model=AIInsight)
 async def incident_ai(incident_id: str):
+    """Возвращает AI-анализ для конкретного инцидента по его ID."""
     state = read_state(state_path)
     _, contexts = evaluate_anomalies(state, history)
     prefix = "anom-"
