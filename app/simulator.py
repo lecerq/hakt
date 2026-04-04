@@ -12,10 +12,12 @@ from app.state_store import read_state, write_state
 
 
 def _clamp(x: float, lo: float, hi: float) -> float:
+    """Ограничивает значение в указанном диапазоне."""
     return max(lo, min(hi, x))
 
 
 def _jitter(base: float, spread: float) -> float:
+    """Добавляет небольшую случайную погрешность к базовому значению."""
     return base + random.uniform(-spread, spread)
 
 
