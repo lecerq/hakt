@@ -1,7 +1,11 @@
+"""Конфигурация приложения: параметры симуляции и внешнего AI."""
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """Параметры, загружаемые из файла .env и переменных окружения."""
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     state_path: str = "data/road_state.json"
@@ -12,4 +16,4 @@ class Settings(BaseSettings):
     anomaly_duration_min: float = 15.0
 
 
-settings = Settings()
+settings = Settings()  # Загруженные параметры приложения
