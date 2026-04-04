@@ -1,3 +1,5 @@
+"""Pydantic-схемы для дорожного состояния, инцидентов и AI-анализа."""
+
 from datetime import datetime
 from enum import Enum
 from typing import Any
@@ -6,12 +8,16 @@ from pydantic import BaseModel, Field
 
 
 class Priority(str, Enum):
+    """Приоритет инцидента, используемый для сортировки и визуализации."""
+
     HIGH = "High"
     MEDIUM = "Medium"
     LOW = "Low"
 
 
 class RoadSegment(BaseModel):
+    """Сегмент дороги с текущими метриками скорости и плотности."""
+
     id: str
     name: str
     avg_speed_kmh: float = Field(ge=0)
@@ -20,6 +26,8 @@ class RoadSegment(BaseModel):
 
 
 class VehiclePosition(BaseModel):
+    """Позиция транспортного средства с задержкой по расписанию."""
+
     vehicle_id: str
     route: str
     lat: float
@@ -36,6 +44,8 @@ class MapCongestion(BaseModel):
 
 
 class RoadState(BaseModel):
+    """Текущее состояние дорожной сети для отображения и анализа."""
+
     updated_at: datetime
     segments: list[RoadSegment]
     vehicles: list[VehiclePosition]
@@ -43,6 +53,8 @@ class RoadState(BaseModel):
 
 
 class Incident(BaseModel):
+    """Правило-основанный инцидент, который отображается в списке событий."""
+
     id: str
     title: str
     priority: Priority
@@ -51,6 +63,8 @@ class Incident(BaseModel):
 
 
 class AIInsight(BaseModel):
+    """Структура ответа AI: что происходит, насколько плохо, что делать."""
+
     what: str
     how_bad: str
     what_to_do: str
@@ -58,6 +72,8 @@ class AIInsight(BaseModel):
 
 
 class AnomalyContext(BaseModel):
+    """Контекст аномалии, передаваемый в AI-слой для анализа."""
+
     segment_name: str
     segment_id: str
     avg_speed_kmh: float
