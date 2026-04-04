@@ -8,12 +8,14 @@ from app.schemas import AnomalyContext, Incident, Priority, RoadState
 
 
 def ingest_speeds(state: RoadState, history: SpeedHistory) -> None:
+    """Сохраняет текущие средние скорости сегментов в историю для последующего анализа."""
     now = datetime.now(timezone.utc)
     for seg in state.segments:
         history.record(seg.id, seg.avg_speed_kmh, now)
 
 
 def evaluate_anomalies(state: RoadState, history: SpeedHistory) -> tuple[list[Incident], list[AnomalyContext]]:
+    """Оценивает состояние и возвращает инциденты и контексты аномалий."""
     incidents: list[Incident] = []
     contexts: list[AnomalyContext] = []
     threshold = settings.anomaly_speed_kmh
