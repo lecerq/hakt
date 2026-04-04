@@ -363,7 +363,7 @@ async def root():
         </div>
         <div class="header-meta">
           <div>Обновление данных ~каждые 5 секунд</div>
-          <div class="muted">Источник: mock Sergek / Onay / карты</div>
+          <div class="muted">Источник: имитация данных (демо)</div>
         </div>
       </header>
 
